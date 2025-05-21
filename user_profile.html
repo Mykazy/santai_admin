@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Santaimoto Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" rel="stylesheet"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="santai_database.js"></script>
+</head>
+
+<body class="bg-white font-sans">
+    <!-- Top Header -->
+    <div class="w-full bg-white px-6 py-4">
+        <div class="flex justify-between items-center max-w-full bg-white">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <img src="image/santai_logo.png" alt="Santaimoto Logo" class="h-20 w-90" />
+            </div>
+            <!-- Statistic Cards -->
+            <div class="flex gap-4">
+                <div class="w-[250px] px-4 py-3 bg-gray-100 rounded-xl shadow flex flex-col justify-center">
+                    <span class="text-[13px] text-gray-500 font-medium">Active users/Realtime</span>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl font-bold text-blue-600 leading-tight">635</span>
+                        <div class=" ">
+                            <img src="image/blue_graph.png" class="w-full h-full object-contain" />
+                        </div>
+
+                    </div>
+                </div>
+                <div class="w-[250px] px-4 py-3 bg-gray-100 rounded-xl shadow flex flex-col justify-center">
+                    <span class="text-[13px] text-gray-500 font-medium">Total Revenue</span>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl font-bold text-green-600 leading-tight">RM25k</span>
+                        <div class=" ">
+                            <img src="image/green_graph.png" class="w-full h-full object-contain" />
+                        </div>
+                    </div>
+                </div>
+                <div class="w-[250px] px-4 py-3 bg-gray-100 rounded-xl shadow flex flex-col justify-center">
+                    <span class="text-[13px] text-gray-500 font-medium">Total Service</span>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl font-bold text-red-500 leading-tight">232</span>
+                        <div class="">
+                            <img src="image/red_graph.png" class="w-full h-full object-contain" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Main Layout: Sidebars + Content -->
+    <div class="flex min-h-screen w-full">
+
+        <!-- Left Sidebar -->
+        <div class="w-40 flex-shrink-0 bg-white min-h-screen flex flex-col items-center py-6 px-6 ">
+            <!-- User Management -->
+            <a href="index.html">
+                <button class="p-4 bg-custom-lightblue rounded-tl-full rounded-tr-full">
+                    <img src="https://img.icons8.com/?size=100&id=85794&format=png&color=000000" class="w-10 h-10" />
+                </button>
+            </a>
+            <!-- User Profile -->
+            <a href="user_profile.html">
+                <div class="bg-custom-lightblue">
+                    <button class="p-4 bg-custom-blue rounded-full">
+                        <img src="https://img.icons8.com/?size=100&id=24248&format=png&color=000000"
+                            class="w-10 h-10" />
+                    </button>
+                </div>
+            </a>
+            <!-- Verified -->
+            <button class="p-4 bg-custom-lightblue rounded-bl-full rounded-br-full">
+                <img src="https://img.icons8.com/?size=100&id=HnXRT7E5UtPf&format=png&color=000000" class="w-10 h-10" />
+            </button>
+            <!-- Engineer -->
+            <button class="p-4 ">
+                <img src="https://img.icons8.com/?size=100&id=55454&format=png&color=000000" class="w-10 h-10" />
+            </button>
+            <!-- Box -->
+            <a href="inventory.html">
+                <button class="p-4 ">
+                    <img src="https://img.icons8.com/?size=100&id=8qcOur4077bc&format=png&color=1A1A1A"
+                        class="w-10 h-10" />
+                </button>
+            </a>
+            <!-- Coverage -->
+            <a href="service_coverage.html">
+                <button class="p-4 ">
+                    <img src="https://img.icons8.com/?size=100&id=10601&format=png&color=000000" class="w-10 h-10" />
+                </button>
+            </a>
+            <!-- Promotion -->
+            <button class="p-4 ">
+                <img src="https://img.icons8.com/?size=100&id=FPIwrV2VPFZN&format=png&color=000000" class="w-10 h-10" />
+            </button>
+            <!-- Call -->
+            <button class="p-4 ">
+                <img src="https://img.icons8.com/?size=100&id=few96CY6juxC&format=png&color=000000" class="w-10 h-10" />
+            </button>
+            <!-- Order -->
+            <a href="order.html">
+                <button class="p-4 ">
+                    <img src="https://img.icons8.com/?size=100&id=59857&format=png&color=000000" class="w-10 h-10" />
+                </button>
+            </a>
+            <!-- Log out -->
+            <button class="p-4 ">
+                <img src="https://img.icons8.com/?size=100&id=LSs8PQ56F8jC&format=png&color=FC0000" class="w-10 h-10" />
+            </button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 p-6 rounded-tl-xl bg-gray-100">
+            <!-- User Profile Header (Separate Row) -->
+            <div class="mb-6 ">
+                <div class="flex justify-between items-center mb-4 px-2">
+                    <h1 class="text-lg font-bold text-left flex-1 text-custom-blue">User Profile</h1>
+                    <div class="flex-1 flex justify-start">
+                        <input type="text" placeholder="Search By User ID"
+                            class="border border-gray-200 p-2 rounded-xl w-72 bg-white">
+                    </div>
+                </div>
+            </div>
+            <hr class="border-t border-gray-300 my-4">
+
+            <!-- Main Content Section (Two Columns) -->
+            <div class="flex w-full">
+                <!-- First Column: Profile and 3 Containers -->
+                <div class="flex-1 p-6 w-3/4">
+                    <!-- Profile Container and User Details (in same row) -->
+                    <div class="bg-gray-100 rounded-xl mb-6">
+                        <div class="flex items-start space-x-4">
+                            <!-- Profile Container -->
+                            <div class="bg-white rounded-xl shadow p-8 mx-2 w-full">
+                                <div class="flex items-center space-x-4">
+                                    <img id="userimg"
+                                        src="https://img.icons8.com/?size=100&id=ckaioC1qqwCu&format=png&color=000000"
+                                        alt="User Profile" class="w-[200px] h-[200px] rounded-full">
+
+                                    <!-- User Details -->
+                                    <div class="ml-4 w-full">
+                                        <h3 id="fullname" class="text-xl font-semibold pl-4">Select A User</h3>
+                                        <p id="userid" class="text-sm text-gray-500 pl-4"></p>
+                                        <p id="phone" class="text-ml pl-4"></p>
+                                        <p id="email" class="text-ml pl-4"></p>
+                                        <p id="age" class="text-ml pl-4"></p>
+                                        <p id="city" class="text-ml pl-4"></p>
+                                        <p id="occupation" class="text-ml pl-4"></p>
+                                    </div>
+
+                                    <script>
+                                        // Parse the query string to get the userid (if any)
+                                        const urlParams = new URLSearchParams(window.location.search);
+                                        let userId = urlParams.get('userid');
+
+                                        // Function to display user details
+                                        function displayUserDetails(user) {
+                                            if (user) {
+                                                document.getElementById("userimg").src = user.userimg; // Set user image dynamically
+                                                document.getElementById("fullname").textContent = user.fullname;
+                                                document.getElementById("userid").textContent = `${user.userid}`;
+                                                document.getElementById("userid").style.display = "inline";
+                                                document.getElementById("fullname").style.display = "inline";
+                                                document.getElementById("phone").textContent = `Phone Number: ${user.phone}`;
+                                                document.getElementById("email").textContent = `E-Mail: ${user.email}`;
+                                                document.getElementById("age").textContent = `Age: ${user.age}`;
+                                                document.getElementById("city").textContent = `City: ${user.city}`;
+                                                document.getElementById("occupation").textContent = `Occupation: ${user.occupation}`;
+                                            } else {
+                                                document.getElementById("userimg").src = "https://img.icons8.com/?size=100&id=ckaioC1qqwCu&format=png&color=000000"; // Set default image if user not found
+                                                document.getElementById("fullname").textContent = "User not found";
+                                                document.getElementById("userid").textContent = "";
+                                                document.getElementById("phone").textContent = "";
+                                                document.getElementById("email").textContent = "";
+                                                document.getElementById("age").textContent = "";
+                                                document.getElementById("city").textContent = "";
+                                                document.getElementById("occupation").textContent = "";
+                                            }
+                                        }
+
+                                        // Initial display of user details (if userid is passed in the URL)
+                                        if (userId) {
+                                            const user = database.find(u => u.userid === userId);
+                                            displayUserDetails(user);
+                                        }
+
+                                        // Add event listener to the search input
+                                        const searchInput = document.querySelector('input[placeholder="Search By User ID"]');
+                                        searchInput.addEventListener('input', (event) => {
+                                            const searchValue = event.target.value.trim();
+                                            const user = database.find(u => u.userid === searchValue);
+                                            displayUserDetails(user);
+                                        });
+                                    </script>
+
+
+                                </div>
+                            </div>
+
+                            <!-- Buttons Section -->
+                            <div class="flex flex-col space-y-2 mt-auto ml-4">
+                                <button
+                                    id="updateButton"
+                                    class="bg-blue-500 text-white p-2 rounded-full hover:bg-blue-600 w-40 "
+                                    onclick="enableEditMode()">Update</button>
+                                <button
+                                    id="saveButton"
+                                    class="bg-green-500 text-white p-2 rounded-full hover:bg-green-600 w-40"
+                                    onclick="saveUpdatedData()"
+                                    style="display: none;">Save</button>
+
+                                <script>
+                                    function enableEditMode() {
+                                        const fields = ["fullname", "email", "age", "city", "occupation"];
+                                        fields.forEach(field => {
+                                            const element = document.getElementById(field);
+                                            const oldValue = element.textContent;
+                                            const input = document.createElement("input");
+                                            input.type = "text";
+                                            input.value = oldValue;
+                                            input.placeholder = oldValue;
+                                            input.className = "bg-gray-100 p-2 pl-4 rounded-full w-full mb-2";
+                                            input.id = `${field}-input`;
+                                            element.replaceWith(input);
+                                        });
+
+                                        // Show Save button and hide Update button
+                                        document.getElementById("updateButton").style.display = "none";
+                                        document.getElementById("saveButton").style.display = "inline-block";
+                                    }
+
+                                    function saveUpdatedData() {
+                                        const fields = ["fullname", "email", "age", "city", "occupation"];
+                                        fields.forEach(field => {
+                                            const input = document.getElementById(`${field}-input`);
+                                            const newValue = input.value.trim();
+                                            const textElement = document.createElement("p");
+                                            textElement.id = field;
+                                            textElement.textContent = newValue || input.placeholder;
+                                            textElement.className = "pl-4"; // Add the pl-4 class
+                                            input.replaceWith(textElement);
+                                        });
+
+                                        // Show Update button and hide Save button
+                                        document.getElementById("saveButton").style.display = "none";
+                                        document.getElementById("updateButton").style.display = "inline-block";
+                                    }
+                                </script>
+                                <button class="bg-red-500 text-white p-2 rounded-full hover:bg-red-600 w-40"
+                                    onclick="deleteUser()">Delete</button>
+                            </div>
+
+                            <script>
+                                function deleteUser() {
+                                    if (confirm("Are you sure you want to delete this user?")) {
+                                        const userId = document.getElementById("userid").textContent;
+                                        if (userId) {
+                                            // Remove user from the database
+                                            const userIndex = database.findIndex(u => u.userid === userId);
+                                            if (userIndex !== -1) {
+                                                database.splice(userIndex, 1);
+                                                alert("User deleted successfully.");
+                                                // Clear the displayed user details
+                                                displayUserDetails(null);
+                                            } else {
+                                                alert("User not found in the database.");
+                                            }
+                                        } else {
+                                            alert("No user selected to delete.");
+                                        }
+                                    }
+                                }
+                            </script>
+                        </div>
+                    </div>
+
+                    <!-- 3 Containers Section -->
+                    <div class="mt-6 flex space-x-3 w-auto">
+                        <div class="bg-white rounded-xl shadow p-5 mx-2 w-80 h-60">
+                            <h3 class="text-11 font-semibold">Most Purchased <br> Last Product Purchase</h3>
+                            <p class="text-sm text-gray-500"></p>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow p-5 mx-2 w-80 h-60">
+                            <h3 class="text-11 font-semibold">Total Spend <br> Last Spending <br> Average Spend Graph
+                            </h3>
+                            <img src="image/total_graph.png" alt="Total Spend Graph"
+                                class="object-contain rounded-xl mt-2">
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow p-5 mx-2 w-80 h-60">
+                            <h3 class="text-11 font-semibold">Service Frequency Graph <br> Last Service Location <br>
+                                Cancel/Success/Refund Chart</h3>
+                            <img src="image/service_map.png" alt="Map" class=" object-contain rounded-xl mt-6">
+                        </div>
+                    </div>
+
+                    <!-- New Row and Container -->
+                    <div class="mt-6 flex space-x-3 w-auto">
+                        <div class="bg-white rounded-xl shadow p-5 mx-2 w-full h-80">
+                            <h3 class="text-lg font-semibold">User Feedback and Comment</h3>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Second Column: Right Item -->
+                <div class="w-1/4 mx-2 my-2">
+                    <div
+                        class="flex justify-center items-center my-2 mx-2 space-x-4 bg-custom-blue rounded-xl w-full p-2">
+                        <div class="flex flex-col items-center">
+                            <div class="text-yellow-400 px-4 py-1 text-sm font-semibold text-13">300K</div>
+                            <div class="text-white px-4 py-1 text-sm font-semibold text-10">Service</div>
+                        </div>
+
+                        <div class="flex flex-col items-center">
+                            <div class="text-yellow-400 px-4 py-1 text-sm font-semibold text-13">★★★★☆</div>
+                            <div class="text-white px-4 py-1 text-sm font-semibold text-10">4/5 Rating</div>
+                        </div>
+
+                        <div class="flex flex-col items-center">
+                            <div class="text-yellow-400 px-4 py-1 text-sm font-semibold text-13">259pts</div>
+                            <div class="text-white px-4 py-1 text-sm font-semibold text-10">Reward Points</div>
+                        </div>
+                    </div>
+
+                    <!-- New Container -->
+                    <div class="bg-white rounded-xl shadow p-6 my-2 mx-2 mt-4 h-full w-full">
+                        <h3 class="text-lg font-semibold mb-4">Service History</h3>
+                        <div class="flex justify-between items-center">
+                            <!-- Search Button -->
+                            <input type="text" placeholder="Search By Order ID/ By Date"
+                                class="border border-gray-200 p-2 rounded-full w-60 bg-gray-100 text-sm">
+                            <!-- Filter Icon -->
+                            <img src="https://img.icons8.com/ios-filled/50/000000/filter.png" alt="Filter Icon"
+                                class="w-6 h-6">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

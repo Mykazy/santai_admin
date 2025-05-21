@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Santaimoto Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" rel="stylesheet"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-white font-sans">
+    <!-- Top Header -->
+    <div class="w-full bg-white px-6 py-4">
+        <div class="flex justify-between items-center max-w-full bg-white">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <img src="image/santai_logo.png" alt="Santaimoto Logo" class="h-20 w-90" />
+            </div>
+            <!-- Statistic Cards -->
+            <div class="flex gap-4">
+                <div class="w-[250px] px-4 py-3 bg-gray-100 rounded-xl shadow flex flex-col justify-center">
+                    <span class="text-[13px] text-gray-500 font-medium">Active users/Realtime</span>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl font-bold text-blue-600 leading-tight">635</span>
+                        <div class=" " >
+                            <img src="image/blue_graph.png" class="w-full h-full object-contain" />
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="w-[250px] px-4 py-3 bg-gray-100 rounded-xl shadow flex flex-col justify-center">
+                    <span class="text-[13px] text-gray-500 font-medium">Total Revenue</span>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl font-bold text-green-600 leading-tight">RM25k</span>
+                        <div class=" " >
+                            <img src="image/green_graph.png" class="w-full h-full object-contain" />
+                        </div>
+                    </div>
+                </div>
+                <div class="w-[250px] px-4 py-3 bg-gray-100 rounded-xl shadow flex flex-col justify-center">
+                    <span class="text-[13px] text-gray-500 font-medium">Total Service</span>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl font-bold text-red-500 leading-tight">232</span>
+                        <div class="" >
+                            <img src="image/red_graph.png" class="w-full h-full object-contain" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Main Layout: Sidebars + Content -->
+    <div class="flex min-h-screen w-full">
+
+        <!-- Left Sidebar -->
+        <div class="w-40 flex-shrink-0 bg-white min-h-screen flex flex-col items-center py-6 px-6 ">
+            <!-- User Management -->
+            <a href="index.html">
+                <button class="p-4">
+                    <img src="https://img.icons8.com/?size=100&id=85794&format=png&color=000000" class="w-10 h-10" />
+                </button>
+            </a>
+            <!-- User Profile -->
+            <a href="user_profile.html">
+                <button class="p-4 ">
+                    <img src="https://img.icons8.com/?size=100&id=24248&format=png&color=000000" class="w-10 h-10" />
+                </button>
+            </a>
+            <!-- Verified -->
+            <button class="p-4 ">
+                <img src="https://img.icons8.com/?size=100&id=HnXRT7E5UtPf&format=png&color=000000" class="w-10 h-10" />
+            </button>
+            <!-- Engineer -->
+            <button class="p-4 ">
+                <img src="https://img.icons8.com/?size=100&id=55454&format=png&color=000000" class="w-10 h-10" />
+            </button>
+            <!-- Box -->
+            <a href="inventory.html">
+                <button class="p-4 ">
+                    <img src="https://img.icons8.com/?size=100&id=8qcOur4077bc&format=png&color=000000"
+                        class="w-10 h-10" />
+                </button>
+            </a>
+           
+            <!-- Coverage -->
+            <button class="p-4 bg-custom-blue rounded-full ">
+                <img src="https://img.icons8.com/?size=100&id=10601&format=png&color=000000" class="w-10 h-10" />
+            </button>
+            <!-- Promotion -->
+            <button class="p-4 ">
+                <img src="https://img.icons8.com/?size=100&id=FPIwrV2VPFZN&format=png&color=000000" class="w-10 h-10" />
+            </button>
+            <!-- Call -->
+            <button class="p-4 ">
+                <img src="https://img.icons8.com/?size=100&id=few96CY6juxC&format=png&color=000000" class="w-10 h-10" />
+            </button>
+            <!-- Order -->
+            <a href="order.html">
+                <button class="p-4 ">
+                    <img src="https://img.icons8.com/?size=100&id=59857&format=png&color=000000" class="w-10 h-10" />
+                </button>
+            </a>
+            <!-- Log out -->
+            <button class="p-4 ">
+                <img src="https://img.icons8.com/?size=100&id=LSs8PQ56F8jC&format=png&color=FC0000" class="w-10 h-10" />
+            </button>
+        </div>
+
+        <!-- Main Content -->
+        <!-- Main Content -->
+        <div class="flex-1 bg-gray-100 p-6 rounded-tl-xl">
+            <h1 class="text-2xl font-bold text-custom-blue mb-6">Service Coverage</h1>
+
+            <!-- Flex Container -->
+            <div class="flex flex-row gap-4 w-full">
+
+
+                <div class="flex flex-col bg-white rounded-xl shadow p-6 w-3/5 h-auto">
+                    <div class="flex-1">
+                        <div class="grid grid-cols-2 gap-6">
+                            <!-- First Column: Map -->
+
+                            <img src="image/map.png" alt="Map" class=" h-auto rounded-xl" style="height: 600px;">
+
+
+                            <!-- Second Column: Containers -->
+                            <div class="flex flex-col gap-4">
+                                <!-- Container 1 -->
+                                <div class="bg-green-200 rounded-xl p-4 shadow">
+                                    <div class="flex justify-between items-center">
+                                        <div>
+                                            <h3 class="text-lg font-semibold">Wangsa Maju</h3>
+                                            <p class="text-sm text-gray-500">3.1309493235056243, 101.7480955524164</p>
+                                        </div>
+                                        <button class="text-xl toggle-button">▼</button>
+                                    </div>
+                                    <div class="mt-4 expandable-content hidden">
+                                        <label class="text-sm text-gray-500">Radius Range</label>
+                                        <input type="range" min="2" max="10" class="w-full h-2 bg-gray-200 rounded-lg cursor-pointer">
+                                        <div class="flex justify-between text-xs text-gray-500">
+                                            <span>2KM</span>
+                                            <span>10KM</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+
+                                <!-- Container 2 -->
+                                <div class="bg-green-200 rounded-xl p-4 shadow">
+                                    <div class="flex justify-between items-center">
+                                        <div>
+                                            <h3 class="text-lg font-semibold">Batu Cave</h3>
+                                            <p class="text-sm text-gray-500">3.2291186552169364, 101.6708075373184</p>
+                                        </div>
+                                        <button class="text-xl toggle-button">▼</button>
+                                    </div>
+                                    <div class="mt-4 expandable-content hidden">
+                                        <label class="text-sm text-gray-500">Radius Range</label>
+                                        <input type="range" min="2" max="10" class="w-full h-2 bg-gray-200 rounded-lg cursor-pointer">
+                                        <div class="flex justify-between text-xs text-gray-500">
+                                            <span>2KM</span>
+                                            <span>10KM</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Container 3 -->
+                                <div class="bg-red-100 rounded-xl p-4 shadow">
+                                    <div class="flex justify-between items-center">
+                                        <div>
+                                            <h3 class="text-lg font-semibold">Shah Alam</h3>
+                                            <p class="text-sm text-gray-500">3.1309493235056243, 101.7480955524164</p>
+                                        </div>
+                                        <button class="text-xl toggle-button">▼</button>
+                                    </div>
+                                    <div class="mt-4 expandable-content hidden">
+                                        <label class="text-sm text-gray-500">Radius Range</label>
+                                        <input type="range" min="2" max="10" class="w-full h-2 bg-gray-200 rounded-lg cursor-pointer">
+                                        <div class="flex justify-between text-xs text-gray-500">
+                                            <span>2KM</span>
+                                            <span>10KM</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                
+                                <!-- Container 4 -->
+                        
+                                <div class="bg-green-200 rounded-xl p-4 shadow">
+                                    <div class="flex justify-between items-center">
+                                        <div>
+                                            <h3 class="text-lg font-semibold">Klang</h3>
+                                            <p class="text-sm text-gray-500">3.1309493235056243, 101.7480955524164</p>
+                                        </div>
+                                        <button class="text-xl toggle-button">▼</button>
+                                    </div>
+                                    <div class="mt-4 expandable-content hidden">
+                                        <label class="text-sm text-gray-500">Radius Range</label>
+                                        <input type="range" min="2" max="10" class="w-full h-2 bg-gray-200 rounded-lg cursor-pointer">
+                                        <div class="flex justify-between text-xs text-gray-500">
+                                            <span>2KM</span>
+                                            <span>10KM</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <!-- Container 5 -->
+                                <div class="bg-gray-100 rounded-xl p-4 shadow flex justify-between items-center">
+                                    <div>
+                                        <h3 class="text-lg font-semibold">Rename Pin Location</h3>
+                                        <input type="text" placeholder="Pin Location"
+                                            class="mt-2 p-2 w-full bg-gray-100">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class=" mx-2 my-2 flex justify-center items-center align-top w-1/5 h-full ">
+                    <div class="w-[400px] bg-gray-100 px-3 justify-between items-center ">
+                        <div class="flex flex-col p-4 bg-white mb-2 rounded-xl w-full">
+                            <p class="text-sm ">CSV Contact Information</p>
+                            <div class="flex items-center">
+                                <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Profile Picture"
+                                    class="w-30 h-30 rounded-xl mr-4">
+                                <div>
+                                    <h2 class="text-xl font-bold">John Doe</h2>
+                                    <p class="text-gray-500">Area Manager</p>
+                                    <div class="mt-4"></div>
+                                    <p>Address 1</p>
+                                    <p>Address 2</p>
+                                    <p>No. Tel.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col p-4 bg-white mb-2 rounded-xl">
+                            <div class="flex items-center justify-between mb-2">
+                                <p class="text-sm">User/Mechanic Ratio</p>
+                                <p class="text-sm">1:3</p>
+                            </div>
+                            <div class="flex items-center">
+                                <img src="image/ratio.png" alt="Ratio" class=" rounded-xl m-2 w-full h-full object-contain">
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col p-4 bg-white mb-2 rounded-xl">
+
+                            <p class="text-sm">Peak-Hours</p>
+
+
+                            <div class="flex items-center">
+                                <img src="image/peak.png" alt="Ratio" class="rounded-xl m-2 w-full h-full object-contain">
+                            </div>
+                        </div>
+
+
+
+                    </div>
+
+                </div>
+                <div class=" mx-2 my-2 flex w-1/5 h-full ">
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+
+    </div>
+    </div>
+
+    <script>
+        // Add event listeners to all toggle buttons
+        document.querySelectorAll('.toggle-button').forEach(button => {
+            button.addEventListener('click', () => {
+                // Find the expandable content related to this button
+                const expandableContent = button.parentElement.nextElementSibling;
+
+                // Toggle the visibility of the expandable content
+                if (expandableContent.classList.contains('hidden')) {
+                    expandableContent.classList.remove('hidden');
+                    button.textContent = '▲'; // Change button text to "▲" when expanded
+                } else {
+                    expandableContent.classList.add('hidden');
+                    button.textContent = '▼'; // Change button text back to "▼" when collapsed
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

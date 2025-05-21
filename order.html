@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Santaimoto Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" rel="stylesheet"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-white font-sans">
+    <!-- Top Header -->
+    <div class="w-full bg-white px-6 py-4">
+        <div class="flex justify-between items-center max-w-full bg-white">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <img src="image/santai_logo.png" alt="Santaimoto Logo" class="h-20 w-90" />
+            </div>
+            <!-- Statistic Cards -->
+            <div class="flex gap-4">
+                <div class="w-[250px] px-4 py-3 bg-gray-100 rounded-xl shadow flex flex-col justify-center">
+                    <span class="text-[13px] text-gray-500 font-medium">Active users/Realtime</span>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl font-bold text-blue-600 leading-tight">635</span>
+                        <div class=" ">
+                            <img src="image/blue_graph.png" class="w-full h-full object-contain" />
+                        </div>
+
+                    </div>
+                </div>
+                <div class="w-[250px] px-4 py-3 bg-gray-100 rounded-xl shadow flex flex-col justify-center">
+                    <span class="text-[13px] text-gray-500 font-medium">Total Revenue</span>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl font-bold text-green-600 leading-tight">RM25k</span>
+                        <div class=" ">
+                            <img src="image/green_graph.png" class="w-full h-full object-contain" />
+                        </div>
+                    </div>
+                </div>
+                <div class="w-[250px] px-4 py-3 bg-gray-100 rounded-xl shadow flex flex-col justify-center">
+                    <span class="text-[13px] text-gray-500 font-medium">Total Service</span>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl font-bold text-red-500 leading-tight">232</span>
+                        <div class="">
+                            <img src="image/red_graph.png" class="w-full h-full object-contain" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Main Layout: Sidebars + Content -->
+    <div class="flex min-h-screen w-full">
+
+        <!-- Left Sidebar -->
+        <div class="w-40 flex-shrink-0 bg-white min-h-screen flex flex-col items-center py-6 px-6 ">
+            <!-- User Management -->
+            <a href="index.html">
+                <button class="p-4">
+                    <img src="https://img.icons8.com/?size=100&id=85794&format=png&color=000000" class="w-10 h-10" />
+                </button>
+            </a>
+            <!-- User Profile -->
+            <a href="user_profile.html">
+                <button class="p-4 ">
+                    <img src="https://img.icons8.com/?size=100&id=24248&format=png&color=000000" class="w-10 h-10" />
+                </button>
+            </a>
+            <!-- Verified -->
+            <button class="p-4 ">
+                <img src="https://img.icons8.com/?size=100&id=HnXRT7E5UtPf&format=png&color=000000" class="w-10 h-10" />
+            </button>
+            <!-- Engineer -->
+            <button class="p-4 ">
+                <img src="https://img.icons8.com/?size=100&id=55454&format=png&color=000000" class="w-10 h-10" />
+            </button>
+            <!-- Box -->
+            <a href="inventory.html">
+                <button class="p-4 ">
+                    <img src="https://img.icons8.com/?size=100&id=8qcOur4077bc&format=png&color=1A1A1A"
+                        class="w-10 h-10" />
+                </button>
+            </a>
+
+
+            <!-- Coverage -->
+            <a href="service_coverage.html">
+                <button class="p-4 ">
+                    <img src="https://img.icons8.com/?size=100&id=10601&format=png&color=000000" class="w-10 h-10" />
+                </button>
+            </a>
+
+            <!-- Promotion -->
+            <button class="p-4 ">
+                <img src="https://img.icons8.com/?size=100&id=FPIwrV2VPFZN&format=png&color=000000" class="w-10 h-10" />
+            </button>
+            <!-- Call -->
+            <button class="p-4 ">
+                <img src="https://img.icons8.com/?size=100&id=few96CY6juxC&format=png&color=000000" class="w-10 h-10" />
+            </button>
+            <!-- Order -->
+            <!-- Order -->
+
+            <button class="p-4 bg-custom-blue rounded-full">
+                <img src="https://img.icons8.com/?size=100&id=59857&format=png&color=000000" class="w-10 h-10" />
+            </button>
+
+
+            <!-- Log out -->
+            <button class="p-4  ">
+                <img src="https://img.icons8.com/?size=100&id=LSs8PQ56F8jC&format=png&color=FC0000" class="w-10 h-10" />
+            </button>
+        </div>
+
+
+
+        <!-- Main Content -->
+        <div class="flex-1 bg-gray-100 p-6 rounded-tl-xl">
+
+            <div class="flex  items-center w-full">
+                <h1 class="text-2xl font-bold text-custom-blue mb-6">Inventory Overview</h1>
+            </div>
+            <div class="flex w-full justify-end mb-4">
+                <div class="flex flex-row gap-2">
+                    <div class="flex flex-col bg-custom-lime rounded-xl shadow p-4 items-center justify-center text-center"
+                        style="width: 100px; height: 40px;">
+                        <h2 class="text-sm font-semibold ">Ready</h2>
+                    </div>
+                    <div class="flex flex-col bg-orange-500 rounded-xl shadow p-4 items-center justify-center text-center"
+                        style="width: 100px; height: 40px;">
+                        <h2 class="text-sm font-semibold">Packing</h2>
+                    </div>
+                    <div class="flex flex-col bg-red-500 rounded-xl shadow p-4 items-center justify-center text-center"
+                        style="width: 100px; height: 40px;">
+                        <h2 class="text-sm font-semibold">Not ready</h2>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Flex Container -->
+
+            <!-- First Row -->
+            <div class="flex gap-4 h-auto">
+                <!-- Green Column -->
+                <div class="flex flex-row w-1/3 flex-wrap h-fit ">
+                    <div class="p-2 w-1/2">
+                        <div class="flex flex-col bg-white rounded-3xl shadow p-4 border-4 border-lime "
+                            style=" height: 250px; position: relative;">
+                            <h2 class="text-lg font-bold text-black">Order ID #00022</h2>
+                            <div class="flex justify-between items-center mt-2">
+                                <span class="bg-yellow-400 text-white text-sm font-semibold px-2 py-1 rounded">WAW
+                                    1220</span>
+                                <span class="text-blue-600 text-sm font-semibold">Yamaha R15M</span>
+                            </div>
+                            <div class="mt-4 border-b border-r border-l rounded-xl border-gray-200">
+                                <h3 class="text-sm font-semibold text-custom-blue bg-custom-lightblue p-2 rounded-t-xl">
+                                    Items
+                                </h3>
+                                <ul class="text-sm text-black p-2 w-auto">
+                                    <li>Yamalube Semi 10W-50</li>
+                                    <li>Oil Filter</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-2 w-1/2">
+                        <div class="flex flex-col bg-white rounded-3xl shadow p-4 border-4 border-lime  "
+                            style=" height: 250px; position: relative;">
+                            <h2 class="text-lg font-bold text-black">Order ID #00023</h2>
+                            <div class="flex justify-between items-center mt-2">
+                                <span class="bg-yellow-400 text-white text-sm font-semibold px-2 py-1 rounded">BAV
+                                    8830</span>
+                                <span class="text-blue-600 text-sm font-semibold">Yamaha Y15ZR</span>
+                            </div>
+                            <div class="mt-4 border-b border-r border-l rounded-xl border-gray-200">
+                                <h3 class="text-sm font-semibold text-custom-blue bg-custom-lightblue p-2 rounded-t-xl">
+                                    Items
+                                </h3>
+                                <ul class="text-sm text-black p-2">
+                                    <li>Yamalube Semi 10W-50</li>
+                                    <li>Oil Filter</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="border-l-4 border-lime"></div>
+
+
+
+                <!-- Orange Column -->
+                <div class="flex flex-row w-1/3 flex-wrap h-fit ">
+                    <div class="p-2 w-1/2">
+                        <div class="flex flex-col bg-white rounded-3xl shadow p-4 border-4 border-oran "
+                            style="height: 280px; position: relative;">
+                            <h2 class="text-lg font-bold text-black">Order ID #00024</h2>
+                            <div class="flex justify-between items-center mt-2">
+                                <span class="bg-yellow-400 text-white text-sm font-semibold px-2 py-1 rounded">VBB
+                                    6123</span>
+                                <span class="text-blue-600 text-sm font-semibold">SYM VF3I</span>
+                            </div>
+                            <div class="mt-4 border-b border-r border-l rounded-xl border-gray-200">
+                                <h3 class="text-sm font-semibold text-custom-blue bg-custom-lightblue p-2 rounded-t-xl">
+                                    Items
+                                </h3>
+                                <ul class="text-sm text-black p-2">
+                                    <li>F900 Fully Synthetic 5W-50</li>
+                                    <li>Apido Front Brake Pads</li>
+                                    <li>RCB Rear Brake Pads</li>
+                                    <li>SSS Chain & Sprocket Set 15/34</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="border-l-4 border-oran"></div>
+
+
+                <!-- Red Column -->
+                <div class="flex flex-row w-1/3 flex-wrap h-fit ">
+                    <div class="p-2 w-1/2">
+                        <div class="flex flex-col bg-white rounded-3xl shadow p-4 border-4 border-red-500"
+                            style=" height: 250px; position: relative;">
+                            <h2 class="text-lg font-bold text-black">Order ID #00025</h2>
+                            <div class="flex justify-between items-center mt-2">
+                                <span class="bg-yellow-400 text-white text-sm font-semibold px-2 py-1 rounded">VBB
+                                    8821</span>
+                                <span class="text-blue-600 text-sm font-semibold">Yamaha Y15ZR</span>
+                            </div>
+                            <div class="mt-4 border-b border-r border-l rounded-xl border-gray-200">
+                                <h3 class="text-sm font-semibold text-custom-blue bg-custom-lightblue p-2 rounded-t-xl">
+                                    Items
+                                </h3>
+                                <ul class="text-sm text-black p-2">
+                                    <li>Yamalube Fully 10W-40</li>
+                                    <li>Oil Filter</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                    </div>
+
+
+                </div>
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

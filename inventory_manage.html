@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Santaimoto Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" rel="stylesheet"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="santai_database.js"></script>
+</head>
+
+<body class="bg-white font-sans">
+    <!-- Top Header -->
+    <div class="w-full bg-white px-6 py-4">
+        <div class="flex justify-between items-center max-w-full bg-white">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <img src="image/santai_logo.png" alt="Santaimoto Logo" class="h-20 w-90" />
+            </div>
+            <!-- Statistic Cards -->
+            <div class="flex gap-4">
+                <div class="w-[250px] px-4 py-3 bg-gray-100 rounded-xl shadow flex flex-col justify-center">
+                    <span class="text-[13px] text-gray-500 font-medium">Active users/Realtime</span>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl font-bold text-blue-600 leading-tight">635</span>
+                        <div class=" ">
+                            <img src="image/blue_graph.png" class="w-full h-full object-contain" />
+                        </div>
+
+                    </div>
+                </div>
+                <div class="w-[250px] px-4 py-3 bg-gray-100 rounded-xl shadow flex flex-col justify-center">
+                    <span class="text-[13px] text-gray-500 font-medium">Total Revenue</span>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl font-bold text-green-600 leading-tight">RM25k</span>
+                        <div class=" ">
+                            <img src="image/green_graph.png" class="w-full h-full object-contain" />
+                        </div>
+                    </div>
+                </div>
+                <div class="w-[250px] px-4 py-3 bg-gray-100 rounded-xl shadow flex flex-col justify-center">
+                    <span class="text-[13px] text-gray-500 font-medium">Total Service</span>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl font-bold text-red-500 leading-tight">232</span>
+                        <div class="">
+                            <img src="image/red_graph.png" class="w-full h-full object-contain" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Layout: Sidebars + Content -->
+    <div class="flex min-h-screen w-full">
+
+        <!-- Left Sidebar -->
+        <div class="w-40 flex-shrink-0 bg-white min-h-screen flex flex-col items-center py-6 px-6 ">
+            <!-- User Management -->
+            <a href="index.html">
+                <button class="p-4">
+                    <img src="https://img.icons8.com/?size=100&id=85794&format=png&color=000000" class="w-10 h-10" />
+                </button>
+            </a>
+            <!-- User Profile -->
+            <a href="user_profile.html">
+                <button class="p-4 ">
+                    <img src="https://img.icons8.com/?size=100&id=24248&format=png&color=000000" class="w-10 h-10" />
+                </button>
+            </a>
+            <!-- Verified -->
+            <button class="p-4 ">
+                <img src="https://img.icons8.com/?size=100&id=HnXRT7E5UtPf&format=png&color=000000" class="w-10 h-10" />
+            </button>
+            <!-- Engineer -->
+            <button class="p-4 ">
+                <img src="https://img.icons8.com/?size=100&id=55454&format=png&color=000000" class="w-10 h-10" />
+            </button>
+            <!-- Box -->
+            <a href="inventory.html">
+                <button class="p-4  bg-custom-lightblue rounded-tl-full rounded-tr-full ">
+                    <img src="https://img.icons8.com/?size=100&id=8qcOur4077bc&format=png&color=1A1A1A"
+                        class="w-10 h-10" />
+                </button>
+            </a>
+
+            <!-- Add -->
+            <a href="inventory_manage.html">
+                <div class="bg-custom-lightblue rounded-b-full">
+                    <button class="p-4 bg-custom-blue rounded-full ">
+                        <img src="https://img.icons8.com/?size=100&id=84991&format=png&color=000000"
+                            class="w-10 h-10" />
+                    </button>
+                </div>
+            </a>
+            <!-- Coverage -->
+            <a href="service_coverage.html">
+                <button class="p-4 ">
+                    <img src="https://img.icons8.com/?size=100&id=10601&format=png&color=000000" class="w-10 h-10" />
+                </button>
+            </a>
+            <!-- Promotion -->
+            <button class="p-4 ">
+                <img src="https://img.icons8.com/?size=100&id=FPIwrV2VPFZN&format=png&color=000000" class="w-10 h-10" />
+            </button>
+            <!-- Call -->
+            <button class="p-4 ">
+                <img src="https://img.icons8.com/?size=100&id=few96CY6juxC&format=png&color=000000" class="w-10 h-10" />
+            </button>
+            <a href="order.html">
+                <button class="p-4 ">
+                    <img src="https://img.icons8.com/?size=100&id=59857&format=png&color=000000" class="w-10 h-10" />
+                </button>
+            </a>
+            <!-- Log out -->
+            <button class="p-4 ">
+                <img src="https://img.icons8.com/?size=100&id=LSs8PQ56F8jC&format=png&color=FC0000" class="w-10 h-10" />
+            </button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 p-3 rounded-tl-xl bg-gray-100">
+            <div class="mb-2"></div>
+
+            <!-- Main Content Section (Two Columns) -->
+            <div class="flex w-full">
+                <!-- First Column Inventory -->
+                <div class="flex-1 p-6 w-4/5 mr-4">
+
+                    <div class="bg-white rounded-xl shadow p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="text-lg font-bold text-custom-blue">Inventory Management</h2>
+                            <input id="search-input" type="text" placeholder="Search By SKU/Category/Brand"
+                                class="border p-2 rounded-xl w-72 bg-gray-100">
+                        </div>
+
+                        <table class="w-full table-auto text-sm">
+                            <thead>
+                                <tr>
+                                    <th class="p-4 text-center">SKU</th>
+                                    <th class="p-4 text-left">Category</th>
+                                    <th class="p-4 text-left">Brand</th>
+                                    <th class="p-4 text-left">Product Name</th>
+                                    <th class="p-4 text-left">Descriptions</th>
+                                    <th class="p-4 text-left">Stock</th>
+                                    <th class="p-4 text-left">Price</th>
+                                    <th class="p-4 text-left">Value</th>
+                                    <th class="p-4 text-left">Cost</th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Second Column: Right Item -->
+                <div class="w-1/5 border-l-2 border-gray-200 h-full mx-2 my-2 flex justify-center items-center">
+                    <div class="w-full bg-gray-100 px-3 justify-between items-center">
+                        <div class="flex flex-col items-center text-center p-4">
+                            <div class="flex justify-center mb-4 rounded-xl">
+                                <img src="image/product.png" alt="Product Image"
+                                    class="product-image w-60 h-60 object-contain">
+                            </div>
+                            <div class="flex flex-row gap-2 mb-2 w-full h-auto">
+                                <input type="text"
+                                    class="flex flex-row items-center w-1/2 bg-white rounded-full p-3 text-sm text-left product-brand"
+                                    placeholder="Brand">
+                                <input type="text"
+                                    class="w-1/2 bg-white rounded-full p-3 text-sm text-left product-name"
+                                    placeholder="Product Name">
+                            </div>
+                            <div class="bg-white rounded-xl p-4 mb-2 w-full w-auto">
+                                <div class="text-left text-sm text-gray-600 mb-2">Descriptions</div>
+                                <textarea
+                                    class="product-description w-full bg-transparent text-sm resize-none text-left"
+                                    rows="5"></textarea>
+                                <div class="text-right text-xs text-gray-400">Limited to 200 characters</div>
+                            </div>
+
+                            <input type="text"
+                                class="product-category text-sm w-full bg-white rounded-full p-3 mb-2 w-full"
+                                placeholder="Category">
+
+                            <div class="grid grid-cols-2 gap-2 mb-2 w-full h-auto">
+                                <input type="text" class="bg-white rounded-full p-3 text-sm text-left product-sku"
+                                    placeholder="SKU">
+                                <input type="text" class="bg-white rounded-full p-3 text-sm text-left product-stock"
+                                    placeholder="Stock">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 mb-2 w-full h-auto">
+                                <input type="text" class="bg-white rounded-full p-3 text-sm text-left product-price"
+                                    placeholder="Price">
+                                <input type="text" class="bg-white rounded-full p-3 text-sm text-left product-cost"
+                                    placeholder="Cost">
+                            </div>
+                            <button id="update-button"
+                                class="bg-custom-blue text-white px-4 py-2 rounded-full w-full">Update</button>
+                            <script>
+                                document.getElementById('update-button').addEventListener('click', () => {
+                                    const updatedProduct = {
+                                        brand: document.querySelector('.product-brand').value,
+                                        model: document.querySelector('.product-name').value,
+                                        description: document.querySelector('.product-description').value,
+                                        category: document.querySelector('.product-category').value,
+                                        sku: document.querySelector('.product-sku').value.replace('SKU: ', ''),
+                                        stock: parseInt(document.querySelector('.product-stock').value.replace('Stock: ', '')) || 0,
+                                        price: parseFloat(document.querySelector('.product-price').value.replace('Price: RM', '')) || 0,
+                                        cost: parseFloat(document.querySelector('.product-cost').value.replace('Cost: RM', '')) || 0
+                                    };
+
+                                    // Find the product in the array and update it
+                                    const productIndex = products.findIndex(product => product.sku === updatedProduct.sku);
+                                    if (productIndex !== -1) {
+                                        products[productIndex] = { ...products[productIndex], ...updatedProduct };
+                                        alert('Product updated successfully!');
+                                        renderTable(products); // Re-render the table to reflect changes
+                                    } else {
+                                        alert('Product not found!');
+                                    }
+                                });
+                            </script>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    </div>
+
+
+    <script src="santai_pdatabase.js"></script>
+    <script>
+        // Use the `products` array from santai_pdatabase.js
+        const tableBody = document.querySelector('table tbody');
+        const searchInput = document.getElementById('search-input');
+        const paginationContainer = document.createElement('div');
+        paginationContainer.className = 'flex justify-center mt-4';
+        const mainContent = document.querySelector('.flex-1.p-6'); // Adjusted selector to target the correct container
+        const tableContainer = document.querySelector('.bg-white.rounded-xl.shadow.p-6'); // Target the table container
+        tableContainer.appendChild(paginationContainer); // Move pagination to the bottom of the table container
+        mainContent.appendChild(paginationContainer);
+
+        let currentPage = 1;
+        const rowsPerPage = 10;
+
+        // Function to render the table
+        function renderTable(data) {
+            // Clear existing rows
+            tableBody.innerHTML = '';
+
+            // Calculate start and end index for pagination
+            const startIndex = (currentPage - 1) * rowsPerPage;
+            const endIndex = startIndex + rowsPerPage;
+
+            // Slice the data for the current page
+            const paginatedData = data.slice(startIndex, endIndex);
+
+            // Populate table rows dynamically
+            paginatedData.forEach((product) => {
+                const row = document.createElement('tr');
+                row.className = 'bg-white hover:bg-gray-100 cursor-pointer';
+
+                row.innerHTML = `
+          <td class="p-4  rounded-l-full">#${product.sku}</td>
+          <td class="p-4  ">${product.category}</td>
+          <td class="p-4  ">${product.brand}</td>
+          <td class="p-4  ">${product.model}</td>
+          <td class="p-4  ">${product.decription}</td>
+          <td class="p-4  ">${product.stock}</td>
+          <td class="p-4  ">${product.price}</td>
+           <td class="p-4 ">${product.value}</td>
+          <td class="p-4  rounded-r-full">${product.cost}</td>
+        `;
+
+                row.addEventListener('click', () => {
+                    // Remove highlight from all rows
+                    document.querySelectorAll('tr').forEach(r => r.classList.remove('bg-custom-blue', 'text-white'));
+
+                    // Highlight the clicked row
+                    row.classList.add('bg-custom-blue', 'text-white');
+
+                    // Store the selected item SKU
+                    selecteditemSku = product.sku;
+                    console.log('Selected Item:', selecteditemSku);
+
+                    // Display the product details
+                    displayProductDetails(selecteditemSku);
+                });
+
+                tableBody.appendChild(row);
+            });
+
+            renderPagination(data);
+        }
+
+        // Function to render pagination buttons
+        function renderPagination(data) {
+            paginationContainer.innerHTML = '';
+
+            const totalPages = Math.ceil(data.length / rowsPerPage);
+
+            // Previous button
+            const prevButton = document.createElement('button');
+            prevButton.innerHTML = `<img src="https://img.icons8.com/?size=100&id=98961&format=png&color=FFFFFF" alt="Previous" class="w-8 h-8 inline-block "> `;
+            prevButton.className = 'px-1 py-1 bg-custom-blue shadow rounded-l-full w-20 h-10';
+            prevButton.disabled = currentPage === 1;
+            prevButton.addEventListener('click', () => {
+                currentPage--;
+                renderTable(data);
+            });
+
+            // Next button
+            const nextButton = document.createElement('button');
+            nextButton.innerHTML = `<img src="https://img.icons8.com/?size=100&id=99266&format=png&color=33698D" alt="Next" class="w-8 h-8 inline-block "> `;
+            nextButton.className = 'px-1 py-1 bg-white shadow rounded-r-full w-20 h-10';
+            nextButton.disabled = currentPage === totalPages;
+            nextButton.addEventListener('click', () => {
+                currentPage++;
+                renderTable(data);
+            });
+
+            // Align buttons to the right
+            const buttonContainer = document.createElement('div');
+            buttonContainer.className = 'flex justify-end space-x-2 w-full';
+            buttonContainer.appendChild(prevButton);
+            buttonContainer.appendChild(nextButton);
+
+            paginationContainer.className = 'flex justify-end mt-4'; // Ensure alignment to the right
+            paginationContainer.appendChild(buttonContainer);
+        }
+
+        // Function to display product details based on selected SKU
+        function displayProductDetails(selectedSku) {
+            // Find the product with the matching SKU
+            const selectedProduct = products.find(product => product.sku === selectedSku);
+
+            if (selectedProduct) {
+                // Update the UI with the selected product's details
+                document.querySelector('.product-brand').value = selectedProduct.brand;
+                document.querySelector('.product-name').value = selectedProduct.model;
+                document.querySelector('.product-description').value = selectedProduct.decription || 'No description available';
+                document.querySelector('.product-category').value = selectedProduct.category;
+                document.querySelector('.product-sku').value = `SKU: ${selectedProduct.sku}`;
+                document.querySelector('.product-stock').value = `Stock: ${selectedProduct.stock}`;
+                document.querySelector('.product-price').value = `Price: RM${selectedProduct.price}`;
+                document.querySelector('.product-cost').value = `Cost: RM${selectedProduct.cost}`;
+
+            } else {
+                console.error('Product not found for SKU:', selectedSku);
+            }
+        }
+
+        // Initial render of the table
+        renderTable(products);
+
+        // Add event listener for search input
+        searchInput.addEventListener('input', () => {
+            const query = searchInput.value.toLowerCase();
+            console.log('Search Query:', query); // Debugging: Log the search query
+
+            // Filter the products based on the query
+            const filteredData = query
+                ? products.filter(product =>
+                    product.sku.toLowerCase().includes(query) ||
+                    product.category.toLowerCase().includes(query) ||
+                    product.brand.toLowerCase().includes(query)
+
+                )
+                : products;
+
+            console.log('Filtered Data:', filteredData); // Debugging: Log filtered data
+
+            // Reset to the first page and render the filtered table
+            currentPage = 1;
+            renderTable(filteredData);
+        });
+    </script>
+
+</body>
+
+</html>
