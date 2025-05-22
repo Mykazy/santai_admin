@@ -13,43 +13,43 @@
   <!-- Top Header -->
   <div class="w-full bg-white px-6 py-4">
     <div class="flex justify-between items-center max-w-full bg-white">
-        <!-- Logo -->
-        <div class="flex items-center space-x-2">
-            <img src="image/santai_logo.png" alt="Santaimoto Logo" class="h-20 w-90" />
+      <!-- Logo -->
+      <div class="flex items-center space-x-2">
+        <img src="image/santai_logo.png" alt="Santaimoto Logo" class="h-20 w-90" />
+      </div>
+      <!-- Statistic Cards -->
+      <div class="flex gap-4">
+        <div class="w-[250px] px-4 py-3 bg-gray-100 rounded-xl shadow flex flex-col justify-center">
+          <span class="text-[13px] text-gray-500 font-medium">Active users/Realtime</span>
+          <div class="flex items-center space-x-2">
+            <span class="text-2xl font-bold text-blue-600 leading-tight">635</span>
+            <div class=" ">
+              <img src="image/blue_graph.png" class="w-full h-full object-contain" />
+            </div>
+
+          </div>
         </div>
-        <!-- Statistic Cards -->
-        <div class="flex gap-4">
-            <div class="w-[250px] px-4 py-3 bg-gray-100 rounded-xl shadow flex flex-col justify-center">
-                <span class="text-[13px] text-gray-500 font-medium">Active users/Realtime</span>
-                <div class="flex items-center space-x-2">
-                    <span class="text-2xl font-bold text-blue-600 leading-tight">635</span>
-                    <div class=" " >
-                        <img src="image/blue_graph.png" class="w-full h-full object-contain" />
-                    </div>
-                    
-                </div>
+        <div class="w-[250px] px-4 py-3 bg-gray-100 rounded-xl shadow flex flex-col justify-center">
+          <span class="text-[13px] text-gray-500 font-medium">Total Revenue</span>
+          <div class="flex items-center space-x-2">
+            <span class="text-2xl font-bold text-green-600 leading-tight">RM25k</span>
+            <div class=" ">
+              <img src="image/green_graph.png" class="w-full h-full object-contain" />
             </div>
-            <div class="w-[250px] px-4 py-3 bg-gray-100 rounded-xl shadow flex flex-col justify-center">
-                <span class="text-[13px] text-gray-500 font-medium">Total Revenue</span>
-                <div class="flex items-center space-x-2">
-                    <span class="text-2xl font-bold text-green-600 leading-tight">RM25k</span>
-                    <div class=" " >
-                        <img src="image/green_graph.png" class="w-full h-full object-contain" />
-                    </div>
-                </div>
-            </div>
-            <div class="w-[250px] px-4 py-3 bg-gray-100 rounded-xl shadow flex flex-col justify-center">
-                <span class="text-[13px] text-gray-500 font-medium">Total Service</span>
-                <div class="flex items-center space-x-2">
-                    <span class="text-2xl font-bold text-red-500 leading-tight">232</span>
-                    <div class="" >
-                        <img src="image/red_graph.png" class="w-full h-full object-contain" />
-                    </div>
-                </div>
-            </div>
+          </div>
         </div>
+        <div class="w-[250px] px-4 py-3 bg-gray-100 rounded-xl shadow flex flex-col justify-center">
+          <span class="text-[13px] text-gray-500 font-medium">Total Service</span>
+          <div class="flex items-center space-x-2">
+            <span class="text-2xl font-bold text-red-500 leading-tight">232</span>
+            <div class="">
+              <img src="image/red_graph.png" class="w-full h-full object-contain" />
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-</div>
+  </div>
 
   <!-- Main Layout: Sidebars + Content -->
   <div class="flex min-h-screen w-full">
@@ -70,6 +70,13 @@
           <img src="https://img.icons8.com/?size=100&id=24248&format=png&color=000000" class="w-10 h-10" />
         </button>
       </a>
+      <!-- Add -->
+
+      <a href="user_add.html">
+        <button class="p-4 bg-custom-lightblue ">
+          <img src="https://img.icons8.com/?size=100&id=84991&format=png&color=000000" class="w-10 h-10" />
+        </button></a>
+
       <!-- Verified -->
       <button class="p-4 bg-custom-lightblue rounded-bl-full rounded-br-full">
         <img src="https://img.icons8.com/?size=100&id=HnXRT7E5UtPf&format=png&color=000000" class="w-10 h-10" />
@@ -341,12 +348,12 @@
     // Update the User Profile link with the selectedUserId
     const userProfileLink = document.getElementById('user-profile-link');
     userProfileLink.addEventListener('click', (event) => {
-        if (selectedUserId) {
-            userProfileLink.href = `user_profile.html?userid=${selectedUserId}`;
-        } else {
-            alert('Please select a user first!');
-            event.preventDefault(); // Prevent navigation if no user is selected
-        }
+      if (selectedUserId) {
+        userProfileLink.href = `user_profile.html?userid=${selectedUserId}`;
+      } else {
+        alert('Please select a user first!');
+        event.preventDefault(); // Prevent navigation if no user is selected
+      }
     });
   </script>
 </body>

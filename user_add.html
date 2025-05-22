@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Santaimoto Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" rel="stylesheet"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-white font-sans">
+    <!-- Top Header -->
+    <div class="w-full bg-white px-6 py-4">
+        <div class="flex justify-between items-center max-w-full bg-white">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <img src="image/santai_logo.png" alt="Santaimoto Logo" class="h-20 w-90" />
+            </div>
+            <!-- Statistic Cards -->
+            <div class="flex gap-4">
+                <div class="w-[250px] px-4 py-3 bg-gray-100 rounded-xl shadow flex flex-col justify-center">
+                    <span class="text-[13px] text-gray-500 font-medium">Active users/Realtime</span>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl font-bold text-blue-600 leading-tight">635</span>
+                        <div class=" ">
+                            <img src="image/blue_graph.png" class="w-full h-full object-contain" />
+                        </div>
+
+                    </div>
+                </div>
+                <div class="w-[250px] px-4 py-3 bg-gray-100 rounded-xl shadow flex flex-col justify-center">
+                    <span class="text-[13px] text-gray-500 font-medium">Total Revenue</span>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl font-bold text-green-600 leading-tight">RM25k</span>
+                        <div class=" ">
+                            <img src="image/green_graph.png" class="w-full h-full object-contain" />
+                        </div>
+                    </div>
+                </div>
+                <div class="w-[250px] px-4 py-3 bg-gray-100 rounded-xl shadow flex flex-col justify-center">
+                    <span class="text-[13px] text-gray-500 font-medium">Total Service</span>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl font-bold text-red-500 leading-tight">232</span>
+                        <div class="">
+                            <img src="image/red_graph.png" class="w-full h-full object-contain" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Layout: Sidebars + Content -->
+    <div class="flex min-h-screen w-full">
+
+        <!-- Left Sidebar -->
+        <div class="w-40 flex-shrink-0 bg-white min-h-screen flex flex-col items-center py-6 px-6 ">
+            <!-- User Management -->
+            <a href="index.html">
+                <div class="bg-custom-lightblue rounded-tl-full rounded-tr-full">
+                    <button class="p-4 ">
+                        <img src="https://img.icons8.com/?size=100&id=85794&format=png&color=000000"
+                            class="w-10 h-10" />
+                    </button>
+                </div>
+            </a>
+            <!-- User Profile -->
+            <a id="user-profile-link" href="user_profile.html">
+                <button class="p-4 bg-custom-lightblue">
+                    <img src="https://img.icons8.com/?size=100&id=24248&format=png&color=000000" class="w-10 h-10" />
+                </button>
+            </a>
+            <!-- Add -->
+
+
+            <div class="bg-custom-lightblue">
+                <button class="p-4 bg-custom-blue rounded-full ">
+                    <img src="https://img.icons8.com/?size=100&id=84991&format=png&color=000000" class="w-10 h-10" />
+                </button>
+            </div>
+
+
+            <!-- Verified -->
+            <button class="p-4 bg-custom-lightblue rounded-bl-full rounded-br-full">
+                <img src="https://img.icons8.com/?size=100&id=HnXRT7E5UtPf&format=png&color=000000" class="w-10 h-10" />
+            </button>
+            <!-- Engineer -->
+            <button class="p-4 ">
+                <img src="https://img.icons8.com/?size=100&id=55454&format=png&color=000000" class="w-10 h-10" />
+            </button>
+            <!-- Box -->
+            <a href="inventory.html">
+                <button class="p-4 ">
+                    <img src="https://img.icons8.com/?size=100&id=8qcOur4077bc&format=png&color=1A1A1A"
+                        class="w-10 h-10" />
+                </button>
+            </a>
+            <!-- Coverage -->
+            <a href="service_coverage.html">
+                <button class="p-4 ">
+                    <img src="https://img.icons8.com/?size=100&id=10601&format=png&color=000000" class="w-10 h-10" />
+                </button>
+            </a>
+            <!-- Promotion -->
+            <button class="p-4 ">
+                <img src="https://img.icons8.com/?size=100&id=FPIwrV2VPFZN&format=png&color=000000" class="w-10 h-10" />
+            </button>
+            <!-- Call -->
+            <button class="p-4 ">
+                <img src="https://img.icons8.com/?size=100&id=few96CY6juxC&format=png&color=000000" class="w-10 h-10" />
+            </button>
+            <!-- Order -->
+            <a href="order.html">
+                <button class="p-4 ">
+                    <img src="https://img.icons8.com/?size=100&id=59857&format=png&color=000000" class="w-10 h-10" />
+                </button>
+            </a>
+
+            <!-- Log out -->
+            <button class="p-4 ">
+                <img src="https://img.icons8.com/?size=100&id=LSs8PQ56F8jC&format=png&color=FC0000" class="w-10 h-10" />
+            </button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="w-full min-h-screen bg-gray-100 rounded-tl-3xl">
+            <div class="w-1/2 mx-auto bg-white rounded-xl shadow p-8 mt-10">
+                <h2 class="text-2xl font-bold mb-4 border-b border-gray-300 pb-1">ADD USER</h2>
+        
+                <form id="addUserForm" class="flex flex-col gap-0">
+                    <!-- Email Row -->
+                    <div class="flex">
+                        <label
+                            class="w-1/6 flex items-center justify-start pr-4 pl-4 py-6 text-lg">Email</label>
+                        <div class="flex items-center w-5/6 pl-4 py-6">
+                            <input type="email" class="Input-1 flex-1 w-1/2" placeholder="User Email" name="email"
+                                required>
+                            
+                        </div>
+                    </div>
+                    <div class="flex">
+                        <label
+                            class="w-1/6 flex items-center justify-start pr-4 pl-4 py-6text-lg">Birth Date</label>
+                        <div class="flex items-center w-5/6 pl-4 py-6">
+                           <input type="date" class="Input-1 w-1/2 " placeholder="Date of Birth" name="dob" required>
+                           <span class="ml-2  w-1/2">Country : <b>MALAYSIA</b></span>
+    
+                        </div>
+                    </div>
+                    <!-- Role, Gender, Birth Date Row -->
+                    <div class="flex">
+                        <label
+                            class="w-1/6 flex items-center justify-right pr-4 pl-4 py-6 text-lg">Role</label>
+                        <div class="flex items-center w-5/6 pl-4 py-6">
+                            <select name="role" class="Input-1 w-1/5 mr-4 " required>
+                                <option value="">Select Role</option>
+                                <option value="User">User</option>
+                                <option value="Mechanic">Mechanic</option>
+                            </select>
+                            <span class="mx-2 w-1/5 text-lg justify-center">Gender</span>
+                            <select name="gender" class="Input-1 w-1/5 " required>
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+
+                        </div>
+                    </div>
+                    <!-- Address, State, City, Postal Code Row -->
+                    <div class="flex">
+                        <label class="w-1/6 flex items-start justify-left pr-4 pl-4 pt-6 text-lg">Address</label>
+                        <div class="flex w-5/6 pl-4 py-6">
+                            <div class="flex flex-col w-2/3 mr-6">
+                                <textarea class="Input-1 h-40 mb-2 " placeholder="Address" name="address" required></textarea>
+                                <span class="text-base mt-2">Country : <b>MALAYSIA</b></span>
+                            </div>
+                            <div class="flex flex-col w-1/3 gap-4">
+                                <div>
+                                    
+                                    <select name="state" id="stateSelect" class="Input-1" required>
+                                        <option value="">Select State</option>
+                                        <option value="Johor">Johor</option>
+                                        <option value="Kedah">Kedah</option>
+                                        <option value="Kelantan">Kelantan</option>
+                                        <option value="Melaka">Melaka</option>
+                                        <option value="Negeri Sembilan">Negeri Sembilan</option>
+                                        <option value="Pahang">Pahang</option>
+                                        <option value="Perak">Perak</option>
+                                        <option value="Perlis">Perlis</option>
+                                        <option value="Pulau Pinang">Pulau Pinang</option>
+                                        <option value="Sarawak">Sarawak</option>
+                                        <option value="Selangor">Selangor</option>
+                                        <option value="Terengganu">Terengganu</option>
+                                        <option value="Kuala Lumpur">Kuala Lumpur</option>
+                                        <option value="Labuan">Labuan</option>
+                                        <option value="Sabah">Sabah</option>
+                                        <option value="Putrajaya">Putrajaya</option>
+                                        <option value="Wilayah Persekutuan">Wilayah Persekutuan</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    
+                                    <select name="city" id="citySelect" class="Input-1" required>
+                                        <option value="">Select City</option>
+                                    </select>
+                                </div>
+                                <div>
+                                   
+                                    <input type="text" class="Input-1" placeholder="Postal Code" name="postalcode" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Buttons Row -->
+                    <div class="flex justify-center gap-8 mt-10">
+                        <button type="reset"
+                            class="w-56 bg-red-500 text-white rounded-xl p-2 font-bold ">RESET</button>
+                        <button type="submit"
+                            class="w-56 bg-custom-blue text-white rounded-xl p-2 font-bold ">ADD</button>
+                    </div>
+                    <div id="addUserResult" class="mt-4 text-center"></div>
+                </form>
+            </div>
+        </div>
+
+        <script>
+            const stateCities = {
+                "Johor": [
+                    "Johor Bahru",
+                    "Tebrau",
+                    "Pasir Gudang",
+                    "Bukit Indah",
+                    "Skudai",
+                    "Kluang",
+                    "Batu Pahat",
+                    "Muar",
+                    "Ulu Tiram",
+                    "Senai",
+                    "Segamat",
+                    "Kulai",
+                    "Kota Tinggi",
+                    "Pontian Kechil",
+                    "Tangkak",
+                    "Bukit Bakri",
+                    "Yong Peng",
+                    "Pekan Nenas",
+                    "Labis",
+                    "Mersing",
+                    "Simpang Renggam",
+                    "Parit Raja",
+                    "Kelapa Sawit",
+                    "Buloh Kasap",
+                    "Chaah"
+                ],
+                "Kedah": [
+                    "Sungai Petani",
+                    "Alor Setar",
+                    "Kulim",
+                    "Jitra / Kubang Pasu",
+                    "Baling",
+                    "Pendang",
+                    "Langkawi",
+                    "Yan",
+                    "Sik",
+                    "Kuala Nerang",
+                    "Pokok Sena",
+                    "Bandar Baharu"
+                ],
+                "Kelantan": [
+                    "Kota Bharu",
+                    "Pangkal Kalong",
+                    "Tanah Merah",
+                    "Peringat",
+                    "Wakaf Baru",
+                    "Kadok",
+                    "Pasir Mas",
+                    "Gua Musang",
+                    "Kuala Krai",
+                    "Tumpat"
+                ],
+                "Melaka": [
+                    "Bandaraya Melaka",
+                    "Bukit Baru",
+                    "Ayer Keroh",
+                    "Klebang",
+                    "Masjid Tanah",
+                    "Sungai Udang",
+                    "Batu Berendam",
+                    "Alor Gajah",
+                    "Bukit Rambai",
+                    "Ayer Molek",
+                    "Bemban",
+                    "Kuala Sungai Baru",
+                    "Pulau Sebang",
+                    "Jasin"
+                ],
+                "Negeri Sembilan": [
+                    "Seremban",
+                    "Port Dickson",
+                    "Nilai",
+                    "Bahau",
+                    "Tampin",
+                    "Kuala Pilah"
+                ],
+                "Pahang": [
+                    "Kuantan",
+                    "Temerloh",
+                    "Bentong",
+                    "Mentakab",
+                    "Raub",
+                    "Jerantut",
+                    "Pekan",
+                    "Kuala Lipis",
+                    "Bandar Jengka",
+                    "Bukit Tinggi"
+                ],
+                "Perak": [
+                    "Ipoh",
+                    "Taiping",
+                    "Sitiawan",
+                    "Simpang Empat",
+                    "Teluk Intan",
+                    "Batu Gajah",
+                    "Lumut",
+                    "Kampung Koh",
+                    "Kuala Kangsar",
+                    "Sungai Siput Utara",
+                    "Tapah",
+                    "Bidor",
+                    "Parit Buntar",
+                    "Ayer Tawar",
+                    "Bagan Serai",
+                    "Tanjung Malim",
+                    "Lawan Kuda Baharu",
+                    "Pantai Remis",
+                    "Kampar"
+                ],
+                "Perlis": ["Kangar", "Kuala Perlis"],
+                "Pulau Pinang": [
+                    "Bukit Mertajam",
+                    "Georgetown",
+                    "Sungai Ara",
+                    "Gelugor",
+                    "Ayer Itam",
+                    "Butterworth",
+                    "Perai",
+                    "Nibong Tebal",
+                    "Permatang Kucing",
+                    "Tanjung Tokong",
+                    "Kepala Batas",
+                    "Tanjung Bungah",
+                    "Juru"
+                ],
+                "Sabah": [
+                    "Kota Kinabalu",
+                    "Sandakan",
+                    "Tawau",
+                    "Lahad Datu",
+                    "Keningau",
+                    "Putatan",
+                    "Donggongon",
+                    "Semporna",
+                    "Kudat",
+                    "Kunak",
+                    "Papar",
+                    "Ranau",
+                    "Beaufort",
+                    "Kinarut",
+                    "Kota Belud"
+                ],
+                "Sarawak": [
+                    "Kuching",
+                    "Miri",
+                    "Sibu",
+                    "Bintulu",
+                    "Limbang",
+                    "Sarikei",
+                    "Sri Aman",
+                    "Kapit",
+                    "Batu Delapan Bazaar",
+                    "Kota Samarahan"
+                ],
+                "Selangor": [
+                    "Subang Jaya",
+                    "Klang",
+                    "Ampang Jaya",
+                    "Shah Alam",
+                    "Petaling Jaya",
+                    "Cheras",
+                    "Kajang",
+                    "Selayang Baru",
+                    "Rawang",
+                    "Taman Greenwood",
+                    "Semenyih",
+                    "Banting",
+                    "Balakong",
+                    "Gombak Setia",
+                    "Kuala Selangor",
+                    "Serendah",
+                    "Bukit Beruntung",
+                    "Pengkalan Kundang",
+                    "Jenjarom",
+                    "Sungai Besar",
+                    "Batu Arang",
+                    "Tanjung Sepat",
+                    "Kuang",
+                    "Kuala Kubu Baharu",
+                    "Batang Berjuntai",
+                    "Bandar Baru Salak Tinggi",
+                    "Sekinchan",
+                    "Sabak",
+                    "Tanjung Karang",
+                    "Beranang",
+                    "Sungai Pelek",
+                    "Sepang",
+                ],
+                "Terengganu": [
+                    "Kuala Terengganu",
+                    "Chukai",
+                    "Dungun",
+                    "Kerteh",
+                    "Kuala Berang",
+                    "Marang",
+                    "Paka",
+                    "Jerteh"
+                ],
+                "Wilayah Persekutuan": ["Kuala Lumpur", "Labuan", "Putrajaya"]
+
+                // Add more states and cities as needed
+            };
+
+            document.getElementById('stateSelect').addEventListener('change', function () {
+                const state = this.value;
+                const citySelect = document.getElementById('citySelect');
+                citySelect.innerHTML = '<option value="">Select City</option>';
+                if (stateCities[state]) {
+                    stateCities[state].forEach(city => {
+                        const opt = document.createElement('option');
+                        opt.value = city;
+                        opt.textContent = city;
+                        citySelect.appendChild(opt);
+                    });
+                }
+            });
+
+            document.getElementById('addUserForm').addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const form = e.target;
+                const email = form.email.value;
+                const country = form.country.value;
+                const role = form.role.value;
+                const gender = form.gender.value;
+                const dob = form.dob.value;
+                const address = form.address.value;
+                const city = form.city.value;
+                const state = form.state.value;
+                const postalcode = form.postalcode.value;
+
+                // Compose info JSON (no id)
+                const info = JSON.stringify({
+                    role,
+                    gender,
+                    dob,
+                    address,
+                    city,
+                    state,
+                    postalcode
+                });
+
+                // API URL
+                const apiUrl = `https://santaiapi.intechsolid.com/WebAPI/API_User.aspx?c=register&usr=${encodeURIComponent(email)}&pwd=${encodeURIComponent('Santai@123')}&ct=${encodeURIComponent(country)}&info=${encodeURIComponent(info)}`;
+
+                // Call API
+                try {
+                    const res = await fetch(apiUrl);
+                    const data = await res.json();
+                    if (data[0]?.outparams === "success") {
+                        document.getElementById('addUserResult').textContent = "User added successfully! ID: " + data[0].id;
+                        form.reset();
+                        form.country.value = "Malaysia"; // Reset country after form reset
+                        document.getElementById('citySelect').innerHTML = '<option value="">Select City</option>';
+                    } else {
+                        document.getElementById('addUserResult').textContent = "Failed to add user.";
+                    }
+                } catch (err) {
+                    document.getElementById('addUserResult').textContent = "Error: " + err.message;
+                }
+            });
+        </script>
+
+    </div>
+    </div>
+
+</body>
+
+</html>

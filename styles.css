@@ -58,6 +58,86 @@
   border-color: #f97316;
   border-style: solid;
 }
+.border-blue1 {
+  border-color: #33698D;
+  border-style: solid;
+}
+.Input-1 {
+  background-color: #f3f4f6;         
+  border-radius: 1rem;               
+  padding: 1rem;                    
+  margin-bottom: 0.5rem;            
+  width: 100%;                      
+  border-width: 2px;                 
+  border-color: #d1d5db;            
+  border-style: solid;
+  transition: border-color 0.2s;     
+}
+
+.Input-1::placeholder {
+  color: #000000; /* Tailwind's red-500 */
+  opacity: 1;
+}
+
+.Input-1:focus {
+  border-color: #33698D;             
+  outline: none;
+  box-shadow: none;                    
+}
+
+/* Remove native select arrow and style select fully */
+select.Input-1 {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-color: #f3f4f6;
+  border-radius: 1rem;
+  padding: 1rem;
+  margin-bottom: 0.5rem;
+  width: 100%;
+  border-width: 2px;
+  border-color: #d1d5db;
+  border-style: solid;
+  transition: border-color 0.2s;
+  /* Custom arrow */
+  background-image: url("data:image/svg+xml;charset=UTF-8,<svg width='16' height='16' fill='gray' xmlns='http://www.w3.org/2000/svg'><path d='M4 6l4 4 4-4'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 1.2rem center;
+  background-size: 1.2em;
+  
+}
+
+/* For placeholder in select (works in Chrome/Edge/Safari) */
+select.Input-1:invalid {
+  color: #000;
+}
+
+/* On focus */
+select.Input-1:focus {
+  border-color: #33698D;
+  outline: none;
+  box-shadow: none;
+}
+
+/* Remove blue border on select focus for Chrome/Edge */
+select.Input-1:focus {
+  outline: none;
+  box-shadow: none;
+  border-color: #33698D; /* or your custom color */
+}
+
+/* Remove native focus highlight for Firefox */
+select.Input-1:-moz-focusring {
+  color: transparent;
+  text-shadow: 0 0 0 #000;
+}
+
+/* Style for selected option */
+select.Input-1 option:checked {
+  background-color: #33698D; /* Tailwind's green-500 */
+  color: #fff;
+}
+
 
 /* General Slider Styles */
 input[type="range"] {
