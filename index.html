@@ -139,12 +139,11 @@
                 <tr>
                   <th class="p-2 text-left">UserID</th>
                   <th class="p-2 text-left">Name</th>
-                  <th class="p-2 text-left">Phone Number</th>
-                  <th class="p-2 text-left">Verified</th>
-                  <th class="p-2 text-left">Order Completed</th>
-                  <th class="p-2 text-left">Order Cancel</th>
-                  <th class="p-2 text-left">Motorcycle</th>
-                  <th class="p-2 text-left">Joined</th>
+                  <th class="p-2 text-left">Email</th>
+                  <th class="p-2 text-left">Country</th>
+                  <th class="p-2 text-left">User Role</th>
+                  <th class="p-2 text-left">Gender</th>
+                  <th class="p-2 text-left">Brith Date</th>
                 </tr>
               </thead>
               <tbody>
@@ -227,7 +226,6 @@
   </div>
   </div>
 
-  <script src="santai_database.js"></script>
   <script>
     // Use the `database` object from santai_database.js
     const tableBody = document.querySelector('table tbody');
@@ -241,21 +239,34 @@
 
     let currentPage = 1;
     const rowsPerPage = 10;
-    let selectedUserId = null; // Variable to hold the selected user ID
+    let selectedUserId = null; 
+    let apiData = [];
+
+    function fetchUserList() {
+      fetch('https://santaiapi.intechsolid.com/WebAPI/API_User.aspx?c=list', {
+        mode: 'no-cors'
+      })
+        .then(response => response.json) // ⚠️ This will NOT work as expected!
+        .then(data => {
+          // You cannot use response.json() here!
+          console.warn('Response is opaque. Cannot read data due to no-cors mode.');
+          tableBody.innerHTML = `<tr><td colspan="7" class="text-center text-red-500">${data && data[0] ? data[0].id : 'No data'}</td></tr>`;
+        })
+        .catch(err => {
+          tableBody.innerHTML = `<tr><td colspan="7" class="text-center text-red-500">Failed to fetch user list</td></tr>`;
+          console.error(err);
+        });
+    }
+
+    fetchUserList();
 
     // Function to render the table
     function renderTable(data) {
-      // Clear existing rows
       tableBody.innerHTML = '';
-
-      // Calculate start and end index for pagination
       const startIndex = (currentPage - 1) * rowsPerPage;
       const endIndex = startIndex + rowsPerPage;
-
-      // Slice the data for the current page
       const paginatedData = data.slice(startIndex, endIndex);
 
-      // Populate table rows dynamically
       paginatedData.forEach((user) => {
         const row = document.createElement('tr');
         row.className = 'bg-white hover:bg-gray-100 cursor-pointer';
@@ -263,27 +274,19 @@
         row.innerHTML = `
           <td class="p-4 w-20 rounded-l-full">${user.userid}</td>
           <td class="p-4 font-bold w-80 h-10">${user.fullname}</td>
-          <td class="p-4 font-bold w-40">${user.phone}</td>
-          <td class="p-4 flex justify-center items-center w-20">
-            <img src="https://img.icons8.com/?size=100&id=HnXRT7E5UtPf&format=png&color=000000" alt="Verified" class="w-5 h-5 m-2">
-          </td>
-          <td class="p-4 font-bold w-20">${user.order_completed || '-'}</td>
-          <td class="p-4 font-bold w-20">${user.order_cancel || '-'}</td>
-          <td class="p-4 font-bold w-40">${user.make} ${user.model}</td>
-          <td class="p-4 w-20 rounded-r-full">${user.joined || '-'}</td>
+          <td class="p-4 font-bold w-40">${user.email}</td>
+          <td class="p-4 font-bold w-40">${user.country}</td>
+          <td class="p-4 font-bold w-20">${user.user_role}</td>
+          <td class="p-4 font-bold w-20">${user.gender}</td>
+          <td class="p-4 w-20 rounded-r-full">${user.birth_date}</td>
         `;
 
         // Add click event to highlight row and hold user ID
         row.addEventListener('click', () => {
-          // Remove highlight from all rows
           document.querySelectorAll('tr').forEach(r => r.classList.remove('bg-custom-blue', 'text-white'));
-
-          // Highlight the clicked row
-          row.classList.add('bg-custom-blue', 'text-white',);
-
-          // Store the selected user ID
+          row.classList.add('bg-custom-blue', 'text-white');
           selectedUserId = user.userid;
-          console.log('Selected User ID:', selectedUserId); // Log the selected user ID
+          console.log('Selected User ID:', selectedUserId);
         });
 
         tableBody.appendChild(row);
@@ -328,19 +331,12 @@
       paginationContainer.appendChild(buttonContainer);
     }
 
-    // Initial render of the table
-    renderTable(database);
-
     // Add event listener for search input
     searchInput.addEventListener('input', () => {
       const query = searchInput.value.toLowerCase();
-
-      // Filter the database based on the query
-      const filteredData = database.filter(user =>
-        user.phone.toLowerCase().includes(query) || user.userid.toLowerCase().includes(query)
+      const filteredData = apiData.filter(user =>
+        user.phone.toLowerCase().includes(query) || user.userid.toString().toLowerCase().includes(query)
       );
-
-      // Reset to the first page and render the filtered table
       currentPage = 1;
       renderTable(filteredData);
     });

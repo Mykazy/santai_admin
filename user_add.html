@@ -139,6 +139,7 @@
                             
                         </div>
                     </div>
+                    <input type="hidden" name="country" value="Malaysia">
                     <div class="flex">
                         <label
                             class="w-1/6 flex items-center justify-start pr-4 pl-4 py-6text-lg">Birth Date</label>
@@ -457,16 +458,16 @@
                 const state = form.state.value;
                 const postalcode = form.postalcode.value;
 
-                // Compose info JSON (no id)
-                const info = JSON.stringify({
-                    role,
-                    gender,
-                    dob,
-                    address,
-                    city,
-                    state,
-                    postalcode
-                });
+                // Compose info JSON (if no info, use [])
+                let infoObj = {};
+                if (role) infoObj.role = role;
+                if (gender) infoObj.gender = gender;
+                if (dob) infoObj.dob = dob;
+                if (address) infoObj.address = address;
+                if (city) infoObj.city = city;
+                if (state) infoObj.state = state;
+                if (postalcode) infoObj.postalcode = postalcode;
+                const info = Object.keys(infoObj).length ? JSON.stringify(infoObj) : "[]";
 
                 // API URL
                 const apiUrl = `https://santaiapi.intechsolid.com/WebAPI/API_User.aspx?c=register&usr=${encodeURIComponent(email)}&pwd=${encodeURIComponent('Santai@123')}&ct=${encodeURIComponent(country)}&info=${encodeURIComponent(info)}`;
@@ -474,11 +475,19 @@
                 // Call API
                 try {
                     const res = await fetch(apiUrl);
-                    const data = await res.json();
+                    let data;
+                    try {
+                        data = await res.json();
+                    } catch {
+                        // Not JSON, try text
+                        const text = await res.text();
+                        document.getElementById('addUserResult').textContent = "Server response: " + text;
+                        return;
+                    }
                     if (data[0]?.outparams === "success") {
                         document.getElementById('addUserResult').textContent = "User added successfully! ID: " + data[0].id;
                         form.reset();
-                        form.country.value = "Malaysia"; // Reset country after form reset
+                        form.country.value = "Malaysia";
                         document.getElementById('citySelect').innerHTML = '<option value="">Select City</option>';
                     } else {
                         document.getElementById('addUserResult').textContent = "Failed to add user.";
@@ -487,6 +496,14 @@
                     document.getElementById('addUserResult').textContent = "Error: " + err.message;
                 }
             });
+
+            fetch('url')
+                .then(response => response.json())
+                .then(data => {
+                    // Use your data here
+                    console.log(data);
+                })
+                .catch(err => console.error(err));
         </script>
 
     </div>

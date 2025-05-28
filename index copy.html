@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santaimoto Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" rel="stylesheet"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-white font-sans">
+  <!-- Top Header -->
+  <div class="w-full bg-white px-6 py-4">
+    <div class="flex justify-between items-center max-w-full bg-white">
+      <!-- Logo -->
+      <div class="flex items-center space-x-2">
+        <img src="image/santai_logo.png" alt="Santaimoto Logo" class="h-20 w-90" />
+      </div>
+      <!-- Statistic Cards -->
+      <div class="flex gap-4">
+        <div class="w-[250px] px-4 py-3 bg-gray-100 rounded-xl shadow flex flex-col justify-center">
+          <span class="text-[13px] text-gray-500 font-medium">Active users/Realtime</span>
+          <div class="flex items-center space-x-2">
+            <span class="text-2xl font-bold text-blue-600 leading-tight">635</span>
+            <div class=" ">
+              <img src="image/blue_graph.png" class="w-full h-full object-contain" />
+            </div>
+
+          </div>
+        </div>
+        <div class="w-[250px] px-4 py-3 bg-gray-100 rounded-xl shadow flex flex-col justify-center">
+          <span class="text-[13px] text-gray-500 font-medium">Total Revenue</span>
+          <div class="flex items-center space-x-2">
+            <span class="text-2xl font-bold text-green-600 leading-tight">RM25k</span>
+            <div class=" ">
+              <img src="image/green_graph.png" class="w-full h-full object-contain" />
+            </div>
+          </div>
+        </div>
+        <div class="w-[250px] px-4 py-3 bg-gray-100 rounded-xl shadow flex flex-col justify-center">
+          <span class="text-[13px] text-gray-500 font-medium">Total Service</span>
+          <div class="flex items-center space-x-2">
+            <span class="text-2xl font-bold text-red-500 leading-tight">232</span>
+            <div class="">
+              <img src="image/red_graph.png" class="w-full h-full object-contain" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Layout: Sidebars + Content -->
+  <div class="flex min-h-screen w-full">
+
+    <!-- Left Sidebar -->
+    <div class="w-40 flex-shrink-0 bg-white min-h-screen flex flex-col items-center py-6 px-6 ">
+      <!-- User Management -->
+      <a href="index.html">
+        <div class="bg-custom-lightblue rounded-tl-full rounded-tr-full">
+          <button class="p-4 bg-custom-blue rounded-full">
+            <img src="https://img.icons8.com/?size=100&id=85794&format=png&color=000000" class="w-10 h-10" />
+          </button>
+        </div>
+      </a>
+      <!-- User Profile -->
+      <a id="user-profile-link" href="user_profile.html">
+        <button class="p-4 bg-custom-lightblue">
+          <img src="https://img.icons8.com/?size=100&id=24248&format=png&color=000000" class="w-10 h-10" />
+        </button>
+      </a>
+      <!-- Add -->
+
+      <a href="user_add.html">
+        <button class="p-4 bg-custom-lightblue ">
+          <img src="https://img.icons8.com/?size=100&id=84991&format=png&color=000000" class="w-10 h-10" />
+        </button></a>
+
+      <!-- Verified -->
+      <button class="p-4 bg-custom-lightblue rounded-bl-full rounded-br-full">
+        <img src="https://img.icons8.com/?size=100&id=HnXRT7E5UtPf&format=png&color=000000" class="w-10 h-10" />
+      </button>
+      <!-- Engineer -->
+      <button class="p-4 ">
+        <img src="https://img.icons8.com/?size=100&id=55454&format=png&color=000000" class="w-10 h-10" />
+      </button>
+      <!-- Box -->
+      <a href="inventory.html">
+        <button class="p-4 ">
+          <img src="https://img.icons8.com/?size=100&id=8qcOur4077bc&format=png&color=1A1A1A" class="w-10 h-10" />
+        </button>
+      </a>
+      <!-- Coverage -->
+      <a href="service_coverage.html">
+        <button class="p-4 ">
+          <img src="https://img.icons8.com/?size=100&id=10601&format=png&color=000000" class="w-10 h-10" />
+        </button>
+      </a>
+      <!-- Promotion -->
+      <button class="p-4 ">
+        <img src="https://img.icons8.com/?size=100&id=FPIwrV2VPFZN&format=png&color=000000" class="w-10 h-10" />
+      </button>
+      <!-- Call -->
+      <button class="p-4 ">
+        <img src="https://img.icons8.com/?size=100&id=few96CY6juxC&format=png&color=000000" class="w-10 h-10" />
+      </button>
+      <!-- Order -->
+      <a href="order.html">
+        <button class="p-4 ">
+          <img src="https://img.icons8.com/?size=100&id=59857&format=png&color=000000" class="w-10 h-10" />
+        </button>
+      </a>
+
+      <!-- Log out -->
+      <button class="p-4 ">
+        <img src="https://img.icons8.com/?size=100&id=LSs8PQ56F8jC&format=png&color=FC0000" class="w-10 h-10" />
+      </button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 p-3 rounded-tl-xl bg-gray-100">
+      <div class="mb-2"></div>
+
+      <!-- Main Content Section (Two Columns) -->
+      <div class="flex w-full">
+        <!-- First Column: Profile and 3 Containers -->
+        <div class="flex-1 p-6 w-4/5 mr-10">
+
+          <div class="bg-white rounded-xl shadow p-6">
+            <div class="flex justify-between items-center mb-4">
+              <h2 class="text-lg font-bold text-custom-blue">User Management</h2>
+              <input id="search-input" type="text" placeholder="Search By User ID/Phone Number"
+                class="border border-gray-200 p-2 rounded-xl w-72 bg-gray-100">
+            </div>
+
+            <table class="w-full table-auto text-sm">
+              <thead>
+                <tr>
+                  <th class="p-2 text-left">UserID</th>
+                  <th class="p-2 text-left">Name</th>
+                  <th class="p-2 text-left">Phone Number</th>
+                  <th class="p-2 text-left">Verified</th>
+                  <th class="p-2 text-left">Order Completed</th>
+                  <th class="p-2 text-left">Order Cancel</th>
+                  <th class="p-2 text-left">Motorcycle</th>
+                  <th class="p-2 text-left">Joined</th>
+                </tr>
+              </thead>
+              <tbody>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+        <!-- Second Column: Right Item -->
+        <div class="w-1/5 mx-2 my-2 flex justify-center items-center absolute top-0 right-0"></div>
+        <div class="w-auto bg-gray-100 border-l-1 border-gray-300 px-3 justify-between items-center ">
+          <div class="flex flex-col items-center text-center p-4">
+            <img src="https://randomuser.me/api/portraits/men/75.jpg" class="rounded-full w-20 h-20 mb-2">
+            <div class="font-bold">Matthew Chan</div>
+            <div class="text-sm text-gray-500">Since November 2024</div>
+
+            <div class="flex justify-center items-center my-2 mx-2 space-x-4 bg-custom-blue rounded-xl w-80 ">
+              <div class="flex flex-col items-center">
+                <div class="text-yellow-400 px-4 py-1 text-sm font-semibold text-13">300K</div>
+                <div class="text-white px-4 py-1 text-sm font-semibold text-10">Service</div>
+              </div>
+
+              <div class="flex flex-col items-center">
+                <div class="text-yellow-400 px-4 py-1 text-sm font-semibold text-13">★★★★☆</div>
+                <div class="text-white px-4 py-1 text-sm font-semibold text-10">4/5 Rating</div>
+              </div>
+            </div>
+            <div class="text-sm bg-white rounded-xl p-4 w-80 text-left">
+              <div class="mb-2">Address: -</div>
+              <div class="mb-2">Email: -</div>
+              <div class="mb-2">Phone Number: -</div>
+              <div class="mb-2">Birthday: -</div>
+            </div>
+
+            <div class="mt-4 text-sm bg-white rounded-xl p-4 w-80">
+              <div class="text-sm text text-left text-gray-400" style="font-size: 8px; margin: 0; line-height: 1;">
+                Statistic</div>
+              <div class="font-bold text-sm text text-left">Lifetime Value</div>
+              <div class="flex justify-between items-center">
+                <!-- First Column: Image -->
+                <div class="flex justify-center p-2">
+                  <img src="image/lifetime_value.png" alt="Lifetime Value Graph" class="w-20 h-10">
+                </div>
+
+                <!-- Second Column: Text -->
+                <div class="text-center p-1">
+                  <div class="text-blue-600 font-bold text-3xl">366</div>
+                  <div class="text-black" style="font-size: 8px; margin: 0; line-height: 1;">Your point collected is
+                  </div>
+                  <div class="text-gray-400" style="font-size: 8px; margin: 0; line-height: 1;">Updated Nov 24, 2022
+                  </div>
+                </div>
+
+                <!-- Third Column: Button -->
+                <div class="flex justify-center p-2">
+                  <button class="bg-blue-600 text-white text-xs font-medium py-2 px-6 rounded-full">
+                    Remind
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="mt-4 text-sm bg-white rounded-xl p-4 w-80">
+
+              <div class="text-sm text text-left text-gray-400" style="font-size: 8px; margin: 0; line-height: 1;">
+                Statistic</div>
+              <div class="font-bold text-sm text text-left">User Purchased</div>
+              <div class="flex justify-center p-2">
+                <img src="image/user_purchase.png" alt="Lifetime Value Graph" class="w-60 h-30">
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+  </div>
+
+  <script src="santai_database.js"></script>
+  <script>
+    // Use the `database` object from santai_database.js
+    const tableBody = document.querySelector('table tbody');
+    const searchInput = document.getElementById('search-input');
+    const paginationContainer = document.createElement('div');
+    paginationContainer.className = 'flex justify-center mt-4';
+    const mainContent = document.querySelector('.flex-1.p-6'); // Adjusted selector to target the correct container
+    const tableContainer = document.querySelector('.bg-white.rounded-xl.shadow.p-6'); // Target the table container
+    tableContainer.appendChild(paginationContainer); // Move pagination to the bottom of the table container
+    mainContent.appendChild(paginationContainer);
+
+    let currentPage = 1;
+    const rowsPerPage = 10;
+    let selectedUserId = null; // Variable to hold the selected user ID
+
+    // Function to render the table
+    function renderTable(data) {
+      // Clear existing rows
+      tableBody.innerHTML = '';
+
+      // Calculate start and end index for pagination
+      const startIndex = (currentPage - 1) * rowsPerPage;
+      const endIndex = startIndex + rowsPerPage;
+
+      // Slice the data for the current page
+      const paginatedData = data.slice(startIndex, endIndex);
+
+      // Populate table rows dynamically
+      paginatedData.forEach((user) => {
+        const row = document.createElement('tr');
+        row.className = 'bg-white hover:bg-gray-100 cursor-pointer';
+
+        row.innerHTML = `
+          <td class="p-4 w-20 rounded-l-full">${user.userid}</td>
+          <td class="p-4 font-bold w-80 h-10">${user.fullname}</td>
+          <td class="p-4 font-bold w-40">${user.phone}</td>
+          <td class="p-4 flex justify-center items-center w-20">
+            <img src="https://img.icons8.com/?size=100&id=HnXRT7E5UtPf&format=png&color=000000" alt="Verified" class="w-5 h-5 m-2">
+          </td>
+          <td class="p-4 font-bold w-20">${user.order_completed || '-'}</td>
+          <td class="p-4 font-bold w-20">${user.order_cancel || '-'}</td>
+          <td class="p-4 font-bold w-40">${user.make} ${user.model}</td>
+          <td class="p-4 w-20 rounded-r-full">${user.joined || '-'}</td>
+        `;
+
+        // Add click event to highlight row and hold user ID
+        row.addEventListener('click', () => {
+          // Remove highlight from all rows
+          document.querySelectorAll('tr').forEach(r => r.classList.remove('bg-custom-blue', 'text-white'));
+
+          // Highlight the clicked row
+          row.classList.add('bg-custom-blue', 'text-white',);
+
+          // Store the selected user ID
+          selectedUserId = user.userid;
+          console.log('Selected User ID:', selectedUserId); // Log the selected user ID
+        });
+
+        tableBody.appendChild(row);
+      });
+
+      renderPagination(data);
+    }
+
+    // Function to render pagination buttons
+    function renderPagination(data) {
+      paginationContainer.innerHTML = '';
+
+      const totalPages = Math.ceil(data.length / rowsPerPage);
+
+      // Previous button
+      const prevButton = document.createElement('button');
+      prevButton.innerHTML = `<img src="https://img.icons8.com/?size=100&id=98961&format=png&color=FFFFFF" alt="Previous" class="w-8 h-8 inline-block "> `;
+      prevButton.className = 'px-1 py-1 bg-custom-blue shadow rounded-l-full w-20 h-10';
+      prevButton.disabled = currentPage === 1;
+      prevButton.addEventListener('click', () => {
+        currentPage--;
+        renderTable(data);
+      });
+
+      // Next button
+      const nextButton = document.createElement('button');
+      nextButton.innerHTML = `<img src="https://img.icons8.com/?size=100&id=99266&format=png&color=33698D" alt="Next" class="w-8 h-8 inline-block "> `;
+      nextButton.className = 'px-1 py-1 bg-white shadow rounded-r-full w-20 h-10';
+      nextButton.disabled = currentPage === totalPages;
+      nextButton.addEventListener('click', () => {
+        currentPage++;
+        renderTable(data);
+      });
+
+      // Align buttons to the right
+      const buttonContainer = document.createElement('div');
+      buttonContainer.className = 'flex justify-end space-x-2 w-full';
+      buttonContainer.appendChild(prevButton);
+      buttonContainer.appendChild(nextButton);
+
+      paginationContainer.className = 'flex justify-end mt-4'; // Ensure alignment to the right
+      paginationContainer.appendChild(buttonContainer);
+    }
+
+    // Initial render of the table
+    renderTable(database);
+
+    // Add event listener for search input
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.toLowerCase();
+
+      // Filter the database based on the query
+      const filteredData = database.filter(user =>
+        user.phone.toLowerCase().includes(query) || user.userid.toLowerCase().includes(query)
+      );
+
+      // Reset to the first page and render the filtered table
+      currentPage = 1;
+      renderTable(filteredData);
+    });
+
+    // Update the User Profile link with the selectedUserId
+    const userProfileLink = document.getElementById('user-profile-link');
+    userProfileLink.addEventListener('click', (event) => {
+      if (selectedUserId) {
+        userProfileLink.href = `user_profile.html?userid=${selectedUserId}`;
+      } else {
+        alert('Please select a user first!');
+        event.preventDefault(); // Prevent navigation if no user is selected
+      }
+    });
+  </script>
+</body>
+
+</html>
